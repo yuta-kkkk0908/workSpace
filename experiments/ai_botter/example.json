@@ -1,0 +1,283 @@
+{
+  "source": "https://public.bitbank.cc/btc_jpy/candlestick/1day/2024",
+  "sha256": "19e7e0fede0a38f65f2369f627aaa01cc7cb017a79eca6fd99e94e7aed1e96bf",
+  "attempts": [
+    {
+      "proposal": {
+        "template": "momentum",
+        "days": 10,
+        "bps": 150,
+        "hypothesis": "At the next open, hold BTC if 10,000 \u00d7 (latest close / close 10 days earlier \u2212 1) > 150; otherwise hold cash.",
+        "regime": "Persistent upward trends.",
+        "invalidation": "Reject if out-of-sample net return is nonpositive after charging 22 bps per side on each position change.",
+        "reason": "A positive threshold may filter weak moves and reduce turnover. The 150 bps signal threshold exceeds 44 bps round-trip friction but does not guarantee profit. Untested hypothesis."
+      },
+      "metadata": {
+        "model": "gpt-6.1-sol",
+        "usage": {
+          "input_tokens": 10936,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 172,
+          "reasoning_output_tokens": 36
+        }
+      },
+      "feedback": {
+        "task": "initial hypothesis, no sample results yet"
+      }
+    },
+    {
+      "proposal": {
+        "template": "momentum",
+        "days": 15,
+        "bps": 250,
+        "hypothesis": "At next open, hold BTC if 10,000 \u00d7 (latest close / close 15 days earlier \u2212 1) > 250; otherwise hold cash.",
+        "regime": "Persistent upward trends with limited whipsaw.",
+        "invalidation": "Reject if out-of-sample net PnL is nonpositive after 22 bps per side on position changes.",
+        "reason": "Prior PnL was +1,599.63 JPY, but drawdown was 25.589% across 26 fills. Lengthen 10 to 15 days and raise 150 to 250 bps to test whether filtering weaker moves reduces turnover and drawdown. Untested revision."
+      },
+      "metadata": {
+        "model": "gpt-6.1-sol",
+        "usage": {
+          "input_tokens": 11188,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 163,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "feedback": {
+        "previous": {
+          "template": "momentum",
+          "days": 10,
+          "bps": 150,
+          "hypothesis": "At the next open, hold BTC if 10,000 \u00d7 (latest close / close 10 days earlier \u2212 1) > 150; otherwise hold cash.",
+          "regime": "Persistent upward trends.",
+          "invalidation": "Reject if out-of-sample net return is nonpositive after charging 22 bps per side on each position change.",
+          "reason": "A positive threshold may filter weak moves and reduce turnover. The 150 bps signal threshold exceeds 44 bps round-trip friction but does not guarantee profit. Untested hypothesis."
+        },
+        "development": {
+          "end_jpy": 15747.63,
+          "pnl": 1599.63,
+          "dd_pct": 25.589,
+          "fills": 26,
+          "rejects": 0,
+          "closed": 13,
+          "expectancy": 123.05,
+          "realized": 1599.63,
+          "unrealized": 0.0,
+          "fee": 489.97,
+          "impact": 408.31
+        },
+        "task": "revise using observed PnL, drawdown, costs or trade count"
+      }
+    }
+  ],
+  "results": {
+    "development": {
+      "ai1": {
+        "end_jpy": 15747.63,
+        "pnl": 1599.63,
+        "dd_pct": 25.589,
+        "fills": 26,
+        "rejects": 0,
+        "closed": 13,
+        "expectancy": 123.05,
+        "realized": 1599.63,
+        "unrealized": 0.0,
+        "fee": 489.97,
+        "impact": 408.31
+      },
+      "ai2": {
+        "end_jpy": 19743.36,
+        "pnl": 5595.36,
+        "dd_pct": 22.728,
+        "fills": 18,
+        "rejects": 0,
+        "closed": 9,
+        "expectancy": 621.71,
+        "realized": 5595.36,
+        "unrealized": 0.0,
+        "fee": 386.2,
+        "impact": 321.84
+      },
+      "fixed": {
+        "end_jpy": 18199.6,
+        "pnl": 4051.6,
+        "dd_pct": 27.889,
+        "fills": 16,
+        "rejects": 0,
+        "closed": 8,
+        "expectancy": 506.45,
+        "realized": 4051.6,
+        "unrealized": 0.0,
+        "fee": 350.76,
+        "impact": 292.31
+      },
+      "hold": {
+        "end_jpy": 22616.22,
+        "pnl": 8468.22,
+        "dd_pct": 16.23,
+        "fills": 1,
+        "rejects": 0,
+        "closed": 0,
+        "expectancy": null,
+        "realized": 0.0,
+        "unrealized": 8468.22,
+        "fee": 16.49,
+        "impact": 13.73
+      },
+      "cash": {
+        "end_jpy": 14148.0,
+        "pnl": 0.0,
+        "dd_pct": 0.0,
+        "fills": 0,
+        "rejects": 0,
+        "closed": 0,
+        "expectancy": null,
+        "realized": 0.0,
+        "unrealized": 0.0,
+        "fee": 0.0,
+        "impact": 0.0
+      }
+    },
+    "Q3": {
+      "fixed": {
+        "end_jpy": 12227.4,
+        "pnl": -1920.6,
+        "dd_pct": 21.877,
+        "fills": 5,
+        "rejects": 0,
+        "closed": 2,
+        "expectancy": -1310.05,
+        "realized": -2620.1,
+        "unrealized": 699.49,
+        "fee": 71.17,
+        "impact": 59.29
+      },
+      "hold": {
+        "end_jpy": 12842.9,
+        "pnl": -1305.1,
+        "dd_pct": 26.226,
+        "fills": 1,
+        "rejects": 0,
+        "closed": 0,
+        "expectancy": null,
+        "realized": 0.0,
+        "unrealized": -1305.1,
+        "fee": 15.78,
+        "impact": 13.13
+      },
+      "cash": {
+        "end_jpy": 14148.0,
+        "pnl": 0.0,
+        "dd_pct": 0.0,
+        "fills": 0,
+        "rejects": 0,
+        "closed": 0,
+        "expectancy": null,
+        "realized": 0.0,
+        "unrealized": 0.0,
+        "fee": 0.0,
+        "impact": 0.0
+      },
+      "ai1": {
+        "end_jpy": 14159.09,
+        "pnl": 11.09,
+        "dd_pct": 18.162,
+        "fills": 11,
+        "rejects": 0,
+        "closed": 5,
+        "expectancy": -166.02,
+        "realized": -830.09,
+        "unrealized": 841.18,
+        "fee": 182.92,
+        "impact": 152.42
+      },
+      "ai2": {
+        "end_jpy": 14186.57,
+        "pnl": 38.57,
+        "dd_pct": 8.204,
+        "fills": 7,
+        "rejects": 0,
+        "closed": 3,
+        "expectancy": -122.55,
+        "realized": -367.64,
+        "unrealized": 406.21,
+        "fee": 118.77,
+        "impact": 98.96
+      }
+    },
+    "Q4": {
+      "fixed": {
+        "end_jpy": 20705.1,
+        "pnl": 6557.1,
+        "dd_pct": 10.707,
+        "fills": 8,
+        "rejects": 0,
+        "closed": 4,
+        "expectancy": 1639.28,
+        "realized": 6557.1,
+        "unrealized": 0.0,
+        "fee": 174.42,
+        "impact": 145.35
+      },
+      "hold": {
+        "end_jpy": 22538.62,
+        "pnl": 8390.62,
+        "dd_pct": 10.797,
+        "fills": 1,
+        "rejects": 0,
+        "closed": 0,
+        "expectancy": null,
+        "realized": 0.0,
+        "unrealized": 8390.62,
+        "fee": 16.43,
+        "impact": 13.68
+      },
+      "cash": {
+        "end_jpy": 14148.0,
+        "pnl": 0.0,
+        "dd_pct": 0.0,
+        "fills": 0,
+        "rejects": 0,
+        "closed": 0,
+        "expectancy": null,
+        "realized": 0.0,
+        "unrealized": 0.0,
+        "fee": 0.0,
+        "impact": 0.0
+      },
+      "ai1": {
+        "end_jpy": 21185.91,
+        "pnl": 7037.91,
+        "dd_pct": 8.561,
+        "fills": 12,
+        "rejects": 0,
+        "closed": 6,
+        "expectancy": 1172.98,
+        "realized": 7037.91,
+        "unrealized": 0.0,
+        "fee": 252.58,
+        "impact": 210.49
+      },
+      "ai2": {
+        "end_jpy": 18123.9,
+        "pnl": 3975.9,
+        "dd_pct": 11.424,
+        "fills": 14,
+        "rejects": 0,
+        "closed": 7,
+        "expectancy": 567.99,
+        "realized": 3975.9,
+        "unrealized": 0.0,
+        "fee": 261.26,
+        "impact": 217.72
+      }
+    }
+  },
+  "eligible_for_review": {
+    "ai1": true,
+    "ai2": false
+  }
+}
