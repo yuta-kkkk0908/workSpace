@@ -27,8 +27,11 @@ def key(strategy):
 
 def check(proposal, others):
     validate(proposal, SCHEMA)
+    # JSON Schema accepts integral floats. Canonicalize only after validation.
+    proposal = dict(proposal, days=int(proposal["days"]), bps=int(proposal["bps"]))
     if key(proposal) in {key(other) for other in [BASE, *others]}:
         raise ValueError("duplicate strategy")
+    return proposal
 
 
 def propose(feedback):

@@ -58,7 +58,7 @@ def experiment(out, cache, rounds=2, frozen=None, provider=propose):
                     proposal, meta = provider(feedback)
                 db.execute("UPDATE attempts SET proposal=?,metadata=? WHERE id=?",
                            (dump(proposal), dump(meta), i))
-                check(proposal, versions)
+                proposal = check(proposal, versions)
                 spent += sum(meta["usage"][k] for k in ("input_tokens", "output_tokens"))
                 if spent > TOKEN_BUDGET:
                     raise ValueError("reported token allowance exhausted")

@@ -1,4 +1,5 @@
 """Independent cash accounts. State advances one open and close at a time."""
+from decimal import Decimal
 from math import floor
 
 from market import date
@@ -17,9 +18,11 @@ def target(strategy, closes):
     n = strategy["days"]
     if len(closes) <= n:
         return False
-    change = 10000 * (closes[-1] / closes[-1 - n] - 1)
-    threshold = strategy["bps"]
-    return change > threshold if kind == "momentum" else change < -threshold
+    latest = Decimal(str(closes[-1]))
+    previous = Decimal(str(closes[-1 - n]))
+    move = (latest - previous) * 10000
+    threshold = previous * strategy["bps"]
+    return move > threshold if kind == "momentum" else move < -threshold
 
 
 def simulate(rows, start, end, strategy):

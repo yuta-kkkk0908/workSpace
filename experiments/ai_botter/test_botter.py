@@ -80,6 +80,16 @@ class EngineTests(unittest.TestCase):
         self.assertFalse(target(spec, [100, 90, 100]))
         self.assertTrue(target(spec, [100, 90, 99]))
 
+    def test_strict_threshold_on_both_sides(self):
+        for kind, ticks in [
+            ("momentum", [(101.999999, False), (102, False), (102.000001, True)]),
+            ("reversion", [(97.999999, True), (98, False), (98.000001, False)]),
+        ]:
+            for close, expected in ticks:
+                with self.subTest(kind=kind, close=close):
+                    spec = dict(template=kind, days=2, bps=200)
+                    self.assertEqual(target(spec, [100, 101, close]), expected)
+
     def test_cash_and_open_position(self):
         rows = bars([100, 100], [100, 110])
         cash, orders, _ = simulate(rows, 1, 2, BASELINES["cash"])
@@ -103,13 +113,24 @@ class LoopTests(unittest.TestCase):
 
     def test_schema_and_duplicates(self):
         for delta in [dict(days=1), dict(template="shell"), dict(code="pass"),
-                      dict(days=True), dict(bps=600)]:
+                      dict(days=True), dict(days=3.5), dict(bps=2.5), dict(bps=600)]:
             with self.assertRaises(ValidationError):
                 check(dict(self.spec, **delta), [])
         with self.assertRaises(ValueError):
             check(dict(self.spec, **BASE), [])
         with self.assertRaises(ValueError):
             check(self.spec, [self.spec])
+
+    def test_integral_json_numbers_in_generation_and_replay(self):
+        spec = dict(self.spec, days=3.0, bps=2.0)
+        report = experiment(self.root / "live", self.cache, rounds=1,
+                            provider=Mock(return_value=(spec, self.meta)))
+        for field in ("days", "bps"):
+            self.assertIs(type(report["attempts"][0]["proposal"][field]), int)
+        report["attempts"][0]["proposal"] = spec
+        replay = experiment(self.root / "replay", self.cache, rounds=1, frozen=report)
+        for field in ("days", "bps"):
+            self.assertIs(type(replay["attempts"][0]["proposal"][field]), int)
 
     def test_cycle_replay_and_holdout_isolation(self):
         provider = Mock(side_effect=[(self.spec, self.meta), (dict(self.spec, days=5), self.meta)])
