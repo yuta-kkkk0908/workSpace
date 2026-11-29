@@ -1,4 +1,4 @@
-"""Public historical input, UTC. Only the development year is addressable."""
+"""Public historical input, validated against an explicit UTC interval."""
 from datetime import UTC, datetime
 import hashlib
 import json
@@ -14,16 +14,16 @@ START = 1704067200000
 DAY = 86400000
 
 
-def normalize(payload, now):
+def normalize(payload, now, start=START, count=366):
     if payload["success"] != 1:
         raise ValueError("public API error")
     group, = payload["data"]["candlestick"]
     rows = group["ohlcv"]
-    if group["type"] != "1day" or len(rows) != 366:
+    if group["type"] != "1day" or len(rows) != count:
         raise ValueError("incomplete daily series")
     clean = []
     for i, (op, hi, lo, close, vol, stamp) in enumerate(rows):
-        if stamp != START + i * DAY or stamp + DAY > now:
+        if stamp != start + i * DAY or stamp + DAY > now:
             raise ValueError("missing, duplicate, unsorted or unfinished candle")
         o, h, l, c, v = map(float, (op, hi, lo, close, vol))
         if not all(map(math.isfinite, (o, h, l, c, v))) or not (
@@ -33,13 +33,13 @@ def normalize(payload, now):
     return clean
 
 
-def dataset(cache):
+def dataset(cache, url=URL, start=START, count=366):
     if cache.exists():
         raw = cache.read_bytes()
     else:
-        with urlopen(URL, timeout=30) as response:
+        with urlopen(url, timeout=30) as response:
             raw = response.read()
-    rows = normalize(json.loads(raw), time.time() * 1000)
+    rows = normalize(json.loads(raw), time.time() * 1000, start, count)
     digest = hashlib.sha256(json.dumps(rows, separators=(",", ":")).encode()).hexdigest()
     if not cache.exists():
         cache.parent.mkdir(parents=True, exist_ok=True)
@@ -49,7 +49,7 @@ def dataset(cache):
             try:
                 os.link(temp, cache)
             except FileExistsError:
-                return dataset(cache)
+                return dataset(cache, url, start, count)
     return rows, digest
 
 

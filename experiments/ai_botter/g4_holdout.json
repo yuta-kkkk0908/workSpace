@@ -1,0 +1,75 @@
+{
+  "protocol": "c727d73cf0336fc1cf209fc01edbd1a54494ad59b9e0fb320bc573e7c9d2e3f6",
+  "data_sha256": "26547301faa461779f400d3b0b437bc0b976c6cf98674c95050b5e0982b5222d",
+  "warmup_sha256": "19e7e0fede0a38f65f2369f627aaa01cc7cb017a79eca6fd99e94e7aed1e96bf",
+  "source": "https://public.bitbank.cc/btc_jpy/candlestick/1day/2025",
+  "days": 365,
+  "results": {
+    "candidate": {
+      "end_jpy": 10460.58,
+      "pnl": -3687.42,
+      "dd_pct": 29.238,
+      "fills": 60,
+      "rejects": 0,
+      "closed": 30,
+      "expectancy": -122.91,
+      "realized": -3687.42,
+      "unrealized": 0.0,
+      "fee": 820.66,
+      "impact": 683.89
+    },
+    "shadow": {
+      "end_jpy": 14351.59,
+      "pnl": 203.59,
+      "dd_pct": 17.568,
+      "fills": 37,
+      "rejects": 0,
+      "closed": 18,
+      "expectancy": 19.86,
+      "realized": 357.41,
+      "unrealized": -153.82,
+      "fee": 633.42,
+      "impact": 527.84
+    },
+    "fixed": {
+      "end_jpy": 11429.82,
+      "pnl": -2718.18,
+      "dd_pct": 24.846,
+      "fills": 44,
+      "rejects": 0,
+      "closed": 22,
+      "expectancy": -123.55,
+      "realized": -2718.18,
+      "unrealized": 0.0,
+      "fee": 663.85,
+      "impact": 553.21
+    },
+    "hold": {
+      "end_jpy": 13179.36,
+      "pnl": -968.64,
+      "dd_pct": 30.823,
+      "fills": 1,
+      "rejects": 0,
+      "closed": 0,
+      "expectancy": null,
+      "realized": 0.0,
+      "unrealized": -968.64,
+      "fee": 15.93,
+      "impact": 13.26
+    },
+    "cash": {
+      "end_jpy": 14148.0,
+      "pnl": 0.0,
+      "dd_pct": 0.0,
+      "fills": 0,
+      "rejects": 0,
+      "closed": 0,
+      "expectancy": null,
+      "realized": 0.0,
+      "unrealized": 0.0,
+      "fee": 0.0,
+      "impact": 0.0
+    }
+  },
+  "candidate_positive": false
+}

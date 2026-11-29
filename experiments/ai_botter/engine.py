@@ -25,6 +25,15 @@ def target(strategy, closes):
     return move > threshold if kind == "momentum" else move < -threshold
 
 
+def size_order(cash, btc, buy, price, prior_volume):
+    qty = floor(cash / (price * (1 + FEE)) / LOT) * LOT if buy else btc
+    if qty < LOT:
+        return qty, "below_minimum"
+    if prior_volume is not None and qty > prior_volume * 0.01:
+        return qty, "liquidity_limit"
+    return qty, "filled"
+
+
 def simulate(rows, start, end, strategy):
     cash = peak = INITIAL
     btc = fees = impact = dd = entry_cost = realized = 0.
@@ -38,14 +47,8 @@ def simulate(rows, start, end, strategy):
         if want != bool(btc):
             side = "buy" if want else "sell"
             price = op * (1 + (1 if want else -1) * (HALF_SPREAD + SLIP))
-            qty = floor(cash / (price * (1 + FEE)) / LOT) * LOT if want else btc
-            # Reject the full order if prior observed liquidity is insufficient.
             prior_volume = rows[i - 1][5] if i else None
-            status = "filled"
-            if qty < LOT:
-                status = "below_minimum"
-            elif prior_volume is not None and qty > prior_volume * 0.01:
-                status = "liquidity_limit"
+            qty, status = size_order(cash, btc, want, price, prior_volume)
             fee = 0.
             if status == "filled":
                 value = qty * price
